@@ -1,11 +1,392 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arman Tamang — Personal Portfolio</title>
+  <style>
+    :root {
+      --bg-canvas: #faf7f2;
+      --bg-surface: #ffffff;
+      --bg-sidebar: #f2ece1;
+      --text-primary: #1c1b18;
+      --text-secondary: #5c584f;
+      --accent: #c85a32;
+      --accent-hover: #a84623;
+      --border-subtle: #e2dacb;
+      --radius: 12px;
+      --transition: 0.25s ease;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Layout: Split Desktop, Stacked Mobile */
+    .portfolio-shell {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      min-height: 100vh;
+    }
+
+    /* Left Profile Sidebar */
+    .sidebar {
+      background-color: var(--bg-sidebar);
+      border-right: 1px solid var(--border-subtle);
+      padding: 2.5rem 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+
+    .avatar-badge {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin-bottom: 1.25rem;
+    }
+
+    .brand-name {
+      font-size: 1.85rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .brand-role {
+      margin-top: 0.5rem;
+      font-size: 0.98rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .side-nav {
+      margin-top: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .side-nav a {
+      padding: 0.55rem 0.75rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: background-color var(--transition), color var(--transition);
+    }
+
+    .side-nav a:hover {
+      background-color: rgba(200, 90, 50, 0.1);
+      color: var(--accent);
+    }
+
+    .contact-box {
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      font-size: 0.9rem;
+    }
+
+    .contact-item span {
+      display: block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+      margin-bottom: 0.15rem;
+    }
+
+    .contact-item a {
+      font-weight: 600;
+      word-break: break-word;
+    }
+
+    .contact-item a:hover {
+      color: var(--accent);
+    }
+
+    /* Right Main Content */
+    .main-content {
+      padding: 3.5rem clamp(1.5rem, 5vw, 4.5rem);
+      max-width: 920px;
+    }
+
+    section {
+      margin-bottom: 3.75rem;
+    }
+
+    .section-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      font-weight: 750;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.25rem;
+    }
+
+    .lead-text {
+      font-size: 1.08rem;
+      color: var(--text-secondary);
+      max-width: 68ch;
+    }
+
+    /* Education Cards */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(28, 27, 24, 0.06);
+    }
+
+    .card-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      background-color: rgba(200, 90, 50, 0.12);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.85rem;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+
+    .card p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    /* Focus Areas / Skills */
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      list-style: none;
+    }
+
+    .pill-list li {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      padding: 0.55rem 1rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    /* Contact CTA Banner */
+    .cta-panel {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-left: 5px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background-color: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 0.8rem 1.4rem;
+      border-radius: 8px;
+      transition: background-color var(--transition);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 1.5rem;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .portfolio-shell {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: static;
+        height: auto;
+        padding: 2rem 1.5rem;
+      }
+
+      .side-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        margin-top: 1.25rem;
+      }
+
+      .main-content {
+        padding: 2.5rem 1.5rem;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .edu-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 <body>
-  Arman Tamang 
+  <div class="portfolio-shell">
+    <aside class="sidebar">
+      <div>
+        <div class="avatar-badge" aria-hidden="true">AT</div>
+        <h1 class="brand-name">Arman Tamang</h1>
+        <p class="brand-role">Bachelor of Information Management (BIM) Student &amp; Aspiring Technologist</p>
+
+        <nav class="side-nav" aria-label="Primary Navigation">
+          <a href="#about">About</a>
+          <a href="#education">Education</a>
+          <a href="#strengths">Core Strengths</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+
+      <div class="contact-box">
+        <div class="contact-item">
+          <span>Email</span>
+          <a href="mailto:armantamang57@gmail.com">armantamang57@gmail.com</a>
+        </div>
+        <div class="contact-item">
+          <span>Phone</span>
+          <a href="tel:9767963226">9767963226</a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <section id="about">
+        <p class="section-label">Profile</p>
+        <h2 class="section-title">Bridging Business Strategy and Information Systems</h2>
+        <p class="lead-text">
+          Hello! I am Arman Tamang, pursuing a Bachelor of Information Management (BIM) at IMS College
+          with a foundational background in +2 Management. I focus on combining organizational insight,
+          structured problem-solving, and modern web fundamentals to build practical digital solutions.
+        </p>
+      </section>
+
+      <section id="education">
+        <p class="section-label">Academic Background</p>
+        <h2 class="section-title">Education</h2>
+        <div class="edu-grid">
+          <article class="card">
+            <span class="card-tag">Undergraduate Degree</span>
+            <h3>BIM - IMS College</h3>
+            <p>Bachelor of Information Management, integrating management principles with information technology and systems thinking.</p>
+          </article>
+          <article class="card">
+            <span class="card-tag">Higher Secondary</span>
+            <h3>+2 Management</h3>
+            <p>Completed higher secondary education in Management, building core competencies in business fundamentals, accounting, and organization.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="strengths">
+        <p class="section-label">Capabilities</p>
+        <h2 class="section-title">Core Strengths</h2>
+        <ul class="pill-list">
+          <li>Information Management</li>
+          <li>Business &amp; Management Fundamentals</li>
+          <li>HTML5 &amp; Responsive CSS3</li>
+          <li>Structured Problem Solving</li>
+          <li>Team Collaboration</li>
+          <li>Digital Communication</li>
+        </ul>
+      </section>
+
+      <section id="contact">
+        <p class="section-label">Get In Touch</p>
+        <h2 class="section-title">Let’s Connect</h2>
+        <div class="cta-panel">
+          <div>
+            <h3>Open to collaborations, projects, and opportunities</h3>
+            <p class="lead-text" style="font-size: 0.95rem;">
+              Reach out directly via email at <strong>armantamang57@gmail.com</strong> or call <strong>9767963226</strong>.
+            </p>
+          </div>
+          <a class="btn-primary" href="mailto:armantamang57@gmail.com">Send an Email</a>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <span>&copy; 2026 Arman Tamang. All rights reserved.</span>
+        <span>Built with HTML5 &amp; CSS3</span>
+      </footer>
+    </main>
+  </div>
 </body>
 </html>
