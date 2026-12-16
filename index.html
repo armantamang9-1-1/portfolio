@@ -1,20 +1,22 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Arman Tamang — Personal Portfolio</title>
+  <title>Arman Tamang | Portfolio</title>
   <style>
     :root {
-      --bg-canvas: #faf7f2;
-      --bg-surface: #ffffff;
-      --bg-sidebar: #f2ece1;
-      --text-primary: #1c1b18;
-      --text-secondary: #5c584f;
-      --accent: #c85a32;
-      --accent-hover: #a84623;
-      --border-subtle: #e2dacb;
-      --radius: 12px;
+      --bg-page: #0b0f19;
+      --bg-card: #131a2a;
+      --bg-card-elevated: #192236;
+      --text-main: #f3f6fc;
+      --text-muted: #9aa7bd;
+      --primary: #6366f1;
+      --primary-glow: rgba(99, 102, 241, 0.25);
+      --secondary: #22d3ee;
+      --border: rgba(148, 163, 184, 0.16);
+      --radius-lg: 18px;
+      --radius-md: 12px;
       --transition: 0.25s ease;
     }
 
@@ -29,11 +31,14 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg-canvas);
-      color: var(--text-primary);
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-page);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(99, 102, 241, 0.14), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(34, 211, 238, 0.1), transparent 35%);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
     }
 
     a {
@@ -41,352 +46,366 @@
       text-decoration: none;
     }
 
-    /* Layout: Split Desktop, Stacked Mobile */
-    .portfolio-shell {
-      display: grid;
-      grid-template-columns: 360px 1fr;
-      min-height: 100vh;
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3.5rem;
     }
 
-    /* Left Profile Sidebar */
-    .sidebar {
-      background-color: var(--bg-sidebar);
-      border-right: 1px solid var(--border-subtle);
-      padding: 2.5rem 2rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      position: sticky;
-      top: 0;
-      height: 100vh;
-    }
-
-    .avatar-badge {
-      width: 68px;
-      height: 68px;
-      border-radius: 50%;
-      background-color: var(--accent);
-      color: #ffffff;
+    /* Top Navigation Bar */
+    .topbar {
       display: flex;
       align-items: center;
-      justify-content: center;
-      font-size: 1.5rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      margin-bottom: 1.25rem;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 1.35rem;
+      background-color: rgba(19, 26, 42, 0.85);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      backdrop-filter: blur(8px);
+      margin-bottom: 1.5rem;
     }
 
-    .brand-name {
-      font-size: 1.85rem;
+    .logo {
       font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.2;
-    }
-
-    .brand-role {
-      margin-top: 0.5rem;
-      font-size: 0.98rem;
-      color: var(--text-secondary);
-      font-weight: 500;
-    }
-
-    .side-nav {
-      margin-top: 2rem;
+      font-size: 1.05rem;
+      letter-spacing: 0.02em;
       display: flex;
-      flex-direction: column;
+      align-items: center;
       gap: 0.5rem;
     }
 
-    .side-nav a {
-      padding: 0.55rem 0.75rem;
-      border-radius: 8px;
-      font-size: 0.95rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-      transition: background-color var(--transition), color var(--transition);
+    .logo-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
     }
 
-    .side-nav a:hover {
-      background-color: rgba(200, 90, 50, 0.1);
-      color: var(--accent);
-    }
-
-    .contact-box {
-      border-top: 1px solid var(--border-subtle);
-      padding-top: 1.5rem;
+    .nav-links {
       display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-      font-size: 0.9rem;
-    }
-
-    .contact-item span {
-      display: block;
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-secondary);
-      margin-bottom: 0.15rem;
-    }
-
-    .contact-item a {
-      font-weight: 600;
-      word-break: break-word;
-    }
-
-    .contact-item a:hover {
-      color: var(--accent);
-    }
-
-    /* Right Main Content */
-    .main-content {
-      padding: 3.5rem clamp(1.5rem, 5vw, 4.5rem);
-      max-width: 920px;
-    }
-
-    section {
-      margin-bottom: 3.75rem;
-    }
-
-    .section-label {
-      font-size: 0.8rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--accent);
-      margin-bottom: 0.5rem;
-    }
-
-    .section-title {
-      font-size: clamp(1.5rem, 2.5vw, 2rem);
-      font-weight: 750;
-      letter-spacing: -0.02em;
-      margin-bottom: 1.25rem;
-    }
-
-    .lead-text {
-      font-size: 1.08rem;
-      color: var(--text-secondary);
-      max-width: 68ch;
-    }
-
-    /* Education Cards */
-    .edu-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: center;
       gap: 1.25rem;
+      list-style: none;
+      font-size: 0.92rem;
+      color: var(--text-muted);
     }
 
-    .card {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius);
-      padding: 1.5rem;
+    .nav-links a:hover {
+      color: var(--text-main);
+    }
+
+    .nav-cta {
+      padding: 0.55rem 1rem;
+      border-radius: 999px;
+      background-color: var(--primary);
+      color: #ffffff !important;
+      font-weight: 600;
+      font-size: 0.88rem;
       transition: transform var(--transition), box-shadow var(--transition);
     }
 
-    .card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 10px 24px rgba(28, 27, 24, 0.06);
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px var(--primary-glow);
     }
 
-    .card-tag {
-      display: inline-block;
-      font-size: 0.78rem;
+    /* Bento Grid */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 1.15rem;
+    }
+
+    .bento-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      transition: border-color var(--transition), transform var(--transition);
+    }
+
+    .bento-card:hover {
+      border-color: rgba(99, 102, 241, 0.45);
+      transform: translateY(-2px);
+    }
+
+    .hero-card {
+      grid-column: span 8;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      width: fit-content;
+      font-size: 0.8rem;
       font-weight: 600;
-      color: var(--accent);
-      background-color: rgba(200, 90, 50, 0.12);
-      padding: 0.25rem 0.65rem;
+      color: var(--secondary);
+      background-color: rgba(34, 211, 238, 0.1);
+      border: 1px solid rgba(34, 211, 238, 0.25);
+      padding: 0.3rem 0.75rem;
       border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    .hero-card h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
       margin-bottom: 0.85rem;
     }
 
-    .card h3 {
-      font-size: 1.15rem;
-      font-weight: 700;
-      margin-bottom: 0.35rem;
+    .gradient-text {
+      background: linear-gradient(90deg, #a5b4fc, var(--secondary));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
 
-    .card p {
-      color: var(--text-secondary);
-      font-size: 0.95rem;
+    .hero-card p {
+      color: var(--text-muted);
+      font-size: 1rem;
+      max-width: 58ch;
+      margin-bottom: 1.5rem;
     }
 
-    /* Focus Areas / Skills */
-    .pill-list {
+    .action-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.65rem;
-      list-style: none;
+      gap: 0.75rem;
     }
 
-    .pill-list li {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      padding: 0.55rem 1rem;
-      border-radius: 999px;
-      font-size: 0.9rem;
-      font-weight: 500;
+    .btn-fill {
+      background-color: var(--primary);
+      color: #ffffff;
+      padding: 0.7rem 1.25rem;
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      font-size: 0.92rem;
     }
 
-    /* Contact CTA Banner */
-    .cta-panel {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-left: 5px solid var(--accent);
-      border-radius: var(--radius);
-      padding: 1.75rem;
+    .btn-outline {
+      background-color: var(--bg-card-elevated);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 0.7rem 1.25rem;
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    /* Quick Contact Card */
+    .contact-card {
+      grid-column: span 4;
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
+      flex-direction: column;
       justify-content: space-between;
       gap: 1.25rem;
     }
 
-    .btn-primary {
-      display: inline-block;
-      background-color: var(--accent);
-      color: #ffffff;
+    .card-eyebrow {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 0.65rem;
+    }
+
+    .contact-row {
+      background-color: var(--bg-card-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.9rem 1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .contact-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .contact-row small {
+      display: block;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .contact-row a {
       font-weight: 600;
+      font-size: 0.94rem;
+      word-break: break-word;
+    }
+
+    .contact-row a:hover {
+      color: var(--secondary);
+    }
+
+    /* Education Bento Items */
+    .edu-card-left {
+      grid-column: span 6;
+    }
+
+    .edu-card-right {
+      grid-column: span 6;
+    }
+
+    .bento-card h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 0.45rem;
+    }
+
+    .bento-card p {
+      color: var(--text-muted);
       font-size: 0.95rem;
-      padding: 0.8rem 1.4rem;
-      border-radius: 8px;
-      transition: background-color var(--transition);
     }
 
-    .btn-primary:hover {
-      background-color: var(--accent-hover);
+    /* Skills Strip */
+    .skills-card {
+      grid-column: span 12;
     }
 
-    .site-footer {
-      border-top: 1px solid var(--border-subtle);
-      padding-top: 1.5rem;
-      font-size: 0.88rem;
-      color: var(--text-secondary);
+    .skill-tags {
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 0.75rem;
+      gap: 0.6rem;
+      margin-top: 0.5rem;
     }
 
-    /* Responsive Breakpoints */
+    .skill-tag {
+      padding: 0.48rem 0.9rem;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-card-elevated);
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-main);
+    }
+
+    footer {
+      margin-top: 1.5rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+
+    /* Responsive Rules */
     @media (max-width: 900px) {
-      .portfolio-shell {
-        grid-template-columns: 1fr;
-      }
-
-      .sidebar {
-        position: static;
-        height: auto;
-        padding: 2rem 1.5rem;
-      }
-
-      .side-nav {
-        flex-direction: row;
-        flex-wrap: wrap;
-        margin-top: 1.25rem;
-      }
-
-      .main-content {
-        padding: 2.5rem 1.5rem;
+      .hero-card,
+      .contact-card {
+        grid-column: span 12;
       }
     }
 
-    @media (max-width: 600px) {
-      .edu-grid {
-        grid-template-columns: 1fr;
+    @media (max-width: 680px) {
+      .topbar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .nav-links {
+        flex-wrap: wrap;
+        gap: 0.75rem 1rem;
+      }
+
+      .edu-card-left,
+      .edu-card-right {
+        grid-column: span 12;
+      }
+
+      .bento-card {
+        padding: 1.35rem;
       }
     }
   </style>
 </head>
 <body>
-  <div class="portfolio-shell">
-    <aside class="sidebar">
-      <div>
-        <div class="avatar-badge" aria-hidden="true">AT</div>
-        <h1 class="brand-name">Arman Tamang</h1>
-        <p class="brand-role">Bachelor of Information Management (BIM) Student &amp; Aspiring Technologist</p>
+  <div class="container">
+    <header class="topbar">
+      <a class="logo" href="#">
+        <span class="logo-dot" aria-hidden="true"></span>
+        <span>Arman Tamang</span>
+      </a>
+      <nav aria-label="Section Navigation">
+        <ul class="nav-links">
+          <li><a href="#education">Education</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a class="nav-cta" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
 
-        <nav class="side-nav" aria-label="Primary Navigation">
-          <a href="#about">About</a>
-          <a href="#education">Education</a>
-          <a href="#strengths">Core Strengths</a>
-          <a href="#contact">Contact</a>
-        </nav>
-      </div>
-
-      <div class="contact-box">
-        <div class="contact-item">
-          <span>Email</span>
-          <a href="mailto:armantamang57@gmail.com">armantamang57@gmail.com</a>
+    <main class="bento-grid">
+      <section class="bento-card hero-card" aria-label="Introduction">
+        <span class="status-pill">BIM Student &bull; Management &amp; IT</span>
+        <h1>Hi, I’m <span class="gradient-text">Arman Tamang</span>.</h1>
+        <p>
+          Student of Bachelor of Information Management (BIM) at IMS College with a +2 Management
+          background, focused on structured systems, business operations, and clean responsive web interfaces.
+        </p>
+        <div class="action-row">
+          <a class="btn-fill" href="mailto:armantamang57@gmail.com">Email Me</a>
+          <a class="btn-outline" href="#education">View Education</a>
         </div>
-        <div class="contact-item">
-          <span>Phone</span>
-          <a href="tel:9767963226">9767963226</a>
-        </div>
-      </div>
-    </aside>
+      </section>
 
-    <main class="main-content">
-      <section id="about">
-        <p class="section-label">Profile</p>
-        <h2 class="section-title">Bridging Business Strategy and Information Systems</h2>
-        <p class="lead-text">
-          Hello! I am Arman Tamang, pursuing a Bachelor of Information Management (BIM) at IMS College
-          with a foundational background in +2 Management. I focus on combining organizational insight,
-          structured problem-solving, and modern web fundamentals to build practical digital solutions.
+      <aside id="contact" class="bento-card contact-card" aria-label="Contact Details">
+        <div>
+          <p class="card-eyebrow">Direct Contact</p>
+          <div class="contact-row">
+            <small>Email Address</small>
+            <a href="mailto:armantamang57@gmail.com">armantamang57@gmail.com</a>
+          </div>
+          <div class="contact-row">
+            <small>Phone Number</small>
+            <a href="tel:9767963226">9767963226</a>
+          </div>
+        </div>
+        <p style="font-size: 0.85rem;">Available for academic projects, entry-level roles, and collaborations.</p>
+      </aside>
+
+      <section id="education" class="bento-card edu-card-left" aria-label="Bachelor of Information Management">
+        <p class="card-eyebrow">Education &bull; Degree</p>
+        <h2>BIM - IMS College</h2>
+        <p>
+          Pursuing Bachelor of Information Management at IMS College, combining information systems,
+          technology fundamentals, and management practices.
         </p>
       </section>
 
-      <section id="education">
-        <p class="section-label">Academic Background</p>
-        <h2 class="section-title">Education</h2>
-        <div class="edu-grid">
-          <article class="card">
-            <span class="card-tag">Undergraduate Degree</span>
-            <h3>BIM - IMS College</h3>
-            <p>Bachelor of Information Management, integrating management principles with information technology and systems thinking.</p>
-          </article>
-          <article class="card">
-            <span class="card-tag">Higher Secondary</span>
-            <h3>+2 Management</h3>
-            <p>Completed higher secondary education in Management, building core competencies in business fundamentals, accounting, and organization.</p>
-          </article>
+      <section class="bento-card edu-card-right" aria-label="Plus Two Management">
+        <p class="card-eyebrow">Education &bull; Higher Secondary</p>
+        <h2>+2 Management</h2>
+        <p>
+          Completed +2 in Management, establishing a strong foundation in business concepts,
+          economics, finance basics, and organizational workflows.
+        </p>
+      </section>
+
+      <section id="skills" class="bento-card skills-card" aria-label="Skills and Focus Areas">
+        <p class="card-eyebrow">Focus Areas</p>
+        <h2>Skills &amp; Interests</h2>
+        <div class="skill-tags">
+          <span class="skill-tag">BIM &amp; Information Systems</span>
+          <span class="skill-tag">Management Fundamentals</span>
+          <span class="skill-tag">HTML5 Semantics</span>
+          <span class="skill-tag">CSS3 Grid &amp; Flexbox</span>
+          <span class="skill-tag">Responsive Web Layout</span>
+          <span class="skill-tag">Analytical Thinking</span>
         </div>
       </section>
-
-      <section id="strengths">
-        <p class="section-label">Capabilities</p>
-        <h2 class="section-title">Core Strengths</h2>
-        <ul class="pill-list">
-          <li>Information Management</li>
-          <li>Business &amp; Management Fundamentals</li>
-          <li>HTML5 &amp; Responsive CSS3</li>
-          <li>Structured Problem Solving</li>
-          <li>Team Collaboration</li>
-          <li>Digital Communication</li>
-        </ul>
-      </section>
-
-      <section id="contact">
-        <p class="section-label">Get In Touch</p>
-        <h2 class="section-title">Let’s Connect</h2>
-        <div class="cta-panel">
-          <div>
-            <h3>Open to collaborations, projects, and opportunities</h3>
-            <p class="lead-text" style="font-size: 0.95rem;">
-              Reach out directly via email at <strong>armantamang57@gmail.com</strong> or call <strong>9767963226</strong>.
-            </p>
-          </div>
-          <a class="btn-primary" href="mailto:armantamang57@gmail.com">Send an Email</a>
-        </div>
-      </section>
-
-      <footer class="site-footer">
-        <span>&copy; 2026 Arman Tamang. All rights reserved.</span>
-        <span>Built with HTML5 &amp; CSS3</span>
-      </footer>
     </main>
+
+    <footer>
+      <p>Arman Tamang &bull; armantamang57@gmail.com &bull; 9767963226</p>
+    </footer>
   </div>
 </body>
 </html>
